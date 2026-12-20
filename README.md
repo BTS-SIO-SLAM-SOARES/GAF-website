@@ -1,45 +1,26 @@
-![](https://user-images.githubusercontent.com/18350557/176309783-0785949b-9127-417c-8b55-ab5a4333674e.gif) Welcome to Game Asset Factory 👨‍💻
-=============================================================================================================================
+# Game Asset Factory
 
+This repository preserves the studio website I worked on during my web development internship at Game Asset Factory. The [live website](https://gameassetfactory.com/home/) can change independently of this archive. The [recorded demo](docs/demo.mp4) shows the version presented during the project.
 
-## Visit our website HERE
+## Preview locally
 
-https://gameassetfactory.com/home/
+From the repository root, start the PHP development server on the loopback interface.
 
-## Discord HERE
-[![Discord badge](https://dcbadge.limes.pink/api/server/https://discord.gg/BcKRShP?theme=default-inverted)](https://discord.gg/BcKRShP)
+```sh
+php -S 127.0.0.1:8000
+```
 
-## Description
+Open [the home page](http://127.0.0.1:8000/api/index.php?page=home), then [the gallery](http://127.0.0.1:8000/api/index.php?page=gallery). The navigation should remain in place while the page content changes. Stop the server with Ctrl+C.
 
-This repository contains the source code and files for the Game Asset Factory website. The site is developed using HTML, CSS, PHP, and JavaScript.
-Game Asset Factory is a professional game art studio platform that showcases our services, portfolio, and expertise in creating high-quality game assets. Our website serves as a central hub for potential clients to discover our work and connect with our team.
+## Routing and assets
 
-## Features
+[api/index.php](api/index.php) selects a PHP template from the `page` query parameter. Other page names include `products`, `jobs`, `contact` and `mention`. Styles, scripts and images are served from `css/`, `js/` and `img/`.
 
-- **Home**: A welcoming introduction to our game art studio and our core services.
-- **About**: Information about our studio, our team, and our approach to game asset creation.
-- **Gallery**: Showcase of our game art projects, including 3D models, animations, and visual effects.
-- **Services**: Detailed information about our game art services, including:
-  - 3D Modeling
-  - Character Design
-  - Environment Art
-  - Animation
-  - Visual Effects
-- **Jobs**: Career opportunities at Game Asset Factory:
-  - Current job openings
-  - Application process
-  - Required skills and qualifications
-  - Studio culture and benefits
-  - Internship opportunities
-- **Contact**: Multiple ways to get in touch with our team for project inquiries and collaborations.
+The deployed site uses [Vercel rewrites](vercel.json) to translate paths such as `/gallery/` into PHP requests. The PHP development server does not apply those rules. Use the query URLs above to preview individual pages. External services and form delivery are outside this local check.
 
-## Technologies Used
+## Community
 
-- HTML5
-- CSS3
-- PHP
-- JavaScript
-- Responsive Design
+[Game Asset Factory on Discord](https://discord.gg/BcKRShP)
 
 ## License
 
